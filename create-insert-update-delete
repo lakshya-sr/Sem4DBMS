@@ -1,0 +1,64 @@
+CREATE TABLE student (rollno number(5), name varchar2(30), city varchar2(30));
+
+DESCRIBE student
+
+INSERT INTO student VALUES (1, 'Mayura', 'Pune')
+
+INSERT INTO student VALUES (2, 'Shreyash', 'Mumbai')
+
+INSERT INTO student VALUES (3, 'Omkar', 'Pune')
+
+INSERT INTO student VALUES (4, 'Soham', 'Pune')
+
+INSERT INTO student VALUES (5, 'Mayura', 'Mumbai')
+
+UPDATE student SET name='Tej' WHERE rollno=1
+
+DELETE FROM student WHERE rollno=3
+
+ALTER TABLE student ADD address VARCHAR2(30)
+
+select * from student
+
+
+
+
+
+CREATE TABLE student_new (rollno number(5) PRIMARY KEY, name VARCHAR2(30) NOT NULL, city VARCHAR2(30))
+
+DESCRIBE student_new
+
+INSERT INTO student_new VALUES (1, 'Mayura', 'Pune')
+
+INSERT INTO student_new VALUES (2, 'Shreyash', 'Mumbai')
+
+INSERT INTO student_new VALUES (3, 'Omkar', 'Pune')
+
+INSERT INTO student_new VALUES (4, 'Soham', 'Pune')
+
+INSERT INTO student_new VALUES (5, 'Ojas', 'Mumbai')
+
+UPDATE student_new SET name='Tej' WHERE rollno=1
+
+DELETE FROM student_new WHERE rollno = 3
+
+ALTER TABLE student_new ADD address VARCHAR2(30)
+
+ALTER TABLE student_new ADD age NUMBER(3) CHECK (age > 18)
+
+UPDATE student_new SET age = 12 WHERE rollno = 1
+
+select * from student_new
+
+
+
+select employee_id, department_name from departments, employees where employee_id = 101 and employees.department_id = departments.department_id 
+-- comma is cartesian product
+
+select count(*) from departments, employees
+
+select count(*) from departments
+
+select count(*) from departments inner join employees on departments.department_id = employees.department_id where department_name = 'Executive'
+
+select department_name, first_name, employee_id from departments inner join employees on departments.manager_id = employees.employee_id
